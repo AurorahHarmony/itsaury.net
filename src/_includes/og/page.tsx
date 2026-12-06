@@ -4,7 +4,10 @@
 import { C, Card, Label, Logo } from "./shared.tsx";
 
 export default (data: Lume.Data) => {
-  const { title, subtitle, metas, url } = data;
+  const { subtitle, metas, url } = data;
+  // Pages without their own title (like the home page) fall back to the
+  // resolved metas title, which the metas plugin prepares before this runs
+  const title = data.title ?? metas?.title ?? metas?.site ?? "";
   // Descriptions written as "=key" point at other page data
   const raw = subtitle ?? metas?.description ?? "";
   const description = raw.startsWith("=") ? data[raw.slice(1)] ?? "" : raw;
