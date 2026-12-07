@@ -1,19 +1,22 @@
-import lume from "lume/mod.ts";
-import date from "lume/plugins/date.ts";
-import jsx from "lume/plugins/jsx.ts";
-import mdx from "lume/plugins/mdx.ts";
-import tailwindcss from "lume/plugins/tailwindcss.ts";
-import postcss from "lume/plugins/postcss.ts";
-import metas from "lume/plugins/metas.ts";
-import readingInfo from "lume/plugins/reading_info.ts";
-import sitemap from "lume/plugins/sitemap.ts";
-import esbuild from "lume/plugins/esbuild.ts";
-import codeHighlight from "lume/plugins/code_highlight.ts";
-import feed from "lume/plugins/feed.ts";
-import jsonLd from "lume/plugins/json_ld.ts";
-import picture from "lume/plugins/picture.ts";
-import transformImages from "lume/plugins/transform_images.ts";
-import ogImages from "lume/plugins/og_images.ts";
+import { execFileSync } from "node:child_process";
+import lume from "@lumeland/lume";
+import date from "@lumeland/plugin-date";
+import jsx from "@lumeland/plugin-jsx";
+import mdx from "@lumeland/plugin-mdx";
+import tailwindcss from "@lumeland/plugin-tailwindcss";
+import postcss from "@lumeland/plugin-postcss";
+import metas from "@lumeland/plugin-metas";
+import readingInfo from "@lumeland/plugin-reading-info";
+import sitemap from "@lumeland/plugin-sitemap";
+import esbuild from "@lumeland/plugin-esbuild";
+import codeHighlight from "@lumeland/plugin-code-highlight";
+import feed from "@lumeland/plugin-feed";
+import jsonLd from "@lumeland/plugin-json-ld";
+import picture from "@lumeland/plugin-picture";
+import transformImages from "@lumeland/plugin-transform-images";
+import ogImages from "@lumeland/plugin-og-images";
+import lumeCms from "@lumeland/plugin-cms";
+import cms from "./_cms.ts";
 
 // Shared by the blog index, its meta description and the RSS feed
 const blogDescription =
@@ -63,6 +66,9 @@ site
     })
   );
 site.use(sitemap());
+
+// Lume 4 no longer detects _cms.ts on its own; the CMS only starts in serve mode
+site.use(lumeCms({ cms }));
 
 // A post can set `ogImage` in its front matter to use a hand-made card
 // instead of the generated one
@@ -132,11 +138,7 @@ site.copy("static", ".");
 const getCommitInfo = async () => {
   let commitHash = "";
   try {
-    const cmd = new Deno.Command("git", {
-      args: ["rev-parse", "HEAD"],
-    });
-    const { stdout } = await cmd.output();
-    commitHash = new TextDecoder().decode(stdout).trim();
+    commitHash = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
   } catch {
     console.warn("Could not retrieve git commit hash");
   }

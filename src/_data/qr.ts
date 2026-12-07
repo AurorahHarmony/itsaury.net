@@ -1,4 +1,4 @@
-import qrcode from "npm:qrcode-generator@1.4.4";
+import qrcode from "qrcode-generator";
 
 const URL_TO_ENCODE = "https://itsaury.net/links/";
 

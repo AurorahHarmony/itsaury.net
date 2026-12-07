@@ -3,7 +3,9 @@
 // the og_images plugin). Satori only understands a subset of CSS: every element
 // with more than one child needs display: flex, and styles must be inline.
 
-const art = await Deno.readFile(new URL("../../static/img/aury2.png", import.meta.url));
+import { readFile } from "node:fs/promises";
+
+const art = await readFile(new URL("../../static/img/aury2.png", import.meta.url));
 const artSrc = `data:image/png;base64,${btoa(Array.from(art, (b) => String.fromCharCode(b)).join(""))}`;
 
 export const C = {
@@ -87,7 +89,8 @@ export const Card = ({ children }: { children: unknown }) => {
 
       <img src={artSrc} width={685} height={560} style={{ position: "absolute", right: -40, bottom: 0 }} />
 
-      {/* Post details in a holo panel, matching the site's cards */}
+      {/* Post details in a holo panel, matching the site's cards. Newer Satori
+          defaults to content-box, so the padding must sit inside the 640px */}
       <div
         style={{
           position: "absolute",
@@ -95,6 +98,7 @@ export const Card = ({ children }: { children: unknown }) => {
           top: 56,
           bottom: 56,
           width: 640,
+          boxSizing: "border-box",
           display: "flex",
           flexDirection: "column",
           padding: "40px 44px",

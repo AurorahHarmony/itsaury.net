@@ -1,7 +1,7 @@
 # Lume
 _site
 _cache
-deno.lock
+node_modules
 
 # MacOS
 .DS_Store

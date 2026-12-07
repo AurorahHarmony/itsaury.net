@@ -1,4 +1,4 @@
-import lumeCMS from "lume/cms/mod.ts";
+import lumeCMS from "@lumeland/cms";
 
 const cms = lumeCMS({
   site: { name: "itsaury.net", url: "https://itsaury.net" },
